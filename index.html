@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang=es-es>
+  <meta charset=utf-8>
+  <title>Mejoras en tratamiento de problemas de clasificación con modelos basados en autoencoders</title>
+  <meta name=viewport content="width=device-width">
+  <meta name="duration" content="45" />
+  <link rel=stylesheet href="assets/css/simple.css">
+  <script src="assets/js/b6plus.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code&family=Rubik:ital,wght@0,400;0,600;1,400;1,600&family=Source+Sans+Pro:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+
+<!--
+  Slide transitions =========================  
+fade-in
+    The new slide appears faint at first and gets more opaque until it completely obscures the previous slide.
+slide-in
+    The new slide moves in from the left, while the previous slide moves back to the left.
+move-left
+    The new slides move in from the right while the old slide moves out to the left.
+move-up
+    The old slide moves up and the new slide moves in from the bottom.
+flip-up
+    A 3D effect: the bottom of the old slide is lifted up and the slide is turned over to reveal the new slide on its back side.
+flip-left
+    Another 3D effect, but in this case the right side of the slide is lifted up and the slide is flipped over to the left, revealing the new slide on the back side.
+center-out
+    A small circle appears in the middle of the old slide that reveals the new slide. The circle grows until it covers the whole slide.
+wipe-left
+    The new slide moves in from the right, until it covers the old slide.
+zigzag-left
+    A zigzag pattern moves in from the right. To the left is the old slide, to the right the new one.
+zigzag-right
+    A zigzag pattern moves in from the left. To the left is the new slide, to the right the old one.
+cut-in
+    The new slide moves in from the top left and covers the old slide. 
+-->
+
+
+ <body class="fade-in hidemouse=1.5">
+
+  <div class=progress></div> <!-- progress bar -->
+
+  <section role=region aria-live=assertive>
+    <!-- What a screen reader should say on leaving slide mode,
+	 instead of the default ‘Stopped.’ -->
+    Leaving presentation mode.
+  </section>
+
+  <section class="comment small timer">
+    <span class="timer-text"></span>
+    <button class="timer-start">Empezar</button>
+  </section>
+  <script>
+    let time_mins = 50
+    let setMins = function(){
+      document.querySelector(".timer-text").textContent = `${time_mins} min. restantes`;
+      time_mins -= 1;
+    }
+    setMins()
+    document.querySelector(".timer-start").addEventListener("click", function(){
+      this.style.display = "none";
+      setInterval(setMins, 60000)
+    });
+    
+  </script>
+
+  <section class="comment small">
+
+    Para iniciar la presentación, haz <a href="?full">clic aquí</a> o <b>doble clic</b> en cualquiera de las diapositivas. Para navegar por las diapositivas, puedes utilizar las flechas del teclado.
+    <p>
+      Esta presentación ha sido compuesta utilizando el <a href="https://www.w3.org/Talks/Tools/b6plus/">motor B6+ del W3C</a>, con scripts y estilos modificados por David Charte. Consulta el <a href="https://github.com/fdavidcl/defensa">código fuente en GitHub</a>.
+    </p>
+  </section>
+
+  <section class="cover slide clear titleslide flex" id=cover>
+    <div class="left-side vertical-logo">
+        <span></span>
+        <img src="images/logo_simidat.png">
+    </div>
+    <div class="right-side">
+      <img class="cover less-bright" src="images/fondo_portada.jpg"
+      alt="Abstract nodes and connections" />
+      <h1>
+        Aplicaciones reales de la <br>
+        <span class="largest"><i>computación evolutiva</i></span>
+      </h1>
+      <p class="subtitle">Optimización del dimensionado de sistemas fotovoltaicos para autoconsumo</p>
+      <p class="institution">Grupo de investigación de Sistemas Inteligentes y Minería de Datos</p>
+      <p class="subtitle">SiMiDat</p><br>&nbsp;
+      <p class="author">Manuel Germán Morales
+        <a href="mailto:mgerman@ujaen.es" >&lt;mgerman@ujaen.es&gt;</a></p>
+      <p class=note>12 de noviembre de 2024<br>
+    </div>
+  </section>
+
+  <section class="slide clear" id="toc">
+    <h1>Índice</h1>
+    <ol class="maketoc"></ol>
+    <p>&nbsp;</p>
+    <p>&nbsp;</p>
+    <div class="box next">Sigue la presentación en <a href="https://mgermanm0.github.io/evol-comp">mgermanm0.github.io/evol-comp</a></div>
+  </section>
+
+  <section class="cover slide clear " id="intro">
+    <img class="cover" src="images/fondo_portada.jpg"
+    alt="Landscape loss" />
+    <h1>Introducción</h1>
+  </section>
+
+  <!-- <section class="slide" id="contexto">
+    <h1>Contexto</h1>
+    <ul class="incremental">
+        <li></li>
+    </ul>
+  </section> -->
+
+  
+  
+  <section id="motivación" class="slide">
+    <h1>Motivación</h1>
+    <div class="box next secondary">El precio de la energía eléctrica se ha convertido en una preocupación actual.</div>
+    <div class="next"><img src="images/grafica-luz-precio.png"></div>
+  </section>
+
+<section class="slide" id="moti2">
+  <h1>Motivación</h1>
+  <div class="box next">Las tendencias ascendentes de este precio preocupan a los usuarios.</div>
+  <h4 class="next">¿Qué alternativas existen para reducir el precio de una factura eléctrica?</h4>
+  <ul class="incremental" style="max-width: 25em; margin-left: auto; margin-right: auto;">
+      <li>Reducir el consumo eléctrico.</li>
+      <li>Consumir en periodos denominados como <i>valle</i>.</li>
+      <li>Hacer uso de las <strong>energías renovables</strong>.</li>
+  </ul>
+  <br>
+  <div class="box next secondary">En concreto<br><h3>Energía solar fotovoltaica</h3></div>
+</section>
+
+<section class="comment">
+  En la actualidad se recogen cada vez más datos de muy diversas fuentes, se utilizan todo tipo de sensores en las industrias, se realizan pruebas médicas, se analizan las redes sociales, y todo ello, puesto que es cuantificable, es susceptible de procesarse para extraer información útil. El problema al que nos podemos enfrentar es que cada vez se recopilan más aspectos diferentes, lo que conlleva un aumento en el número de variables que se quieren tratar, y también un aumento de su complejidad, ya que podemos estar hablando de imágenes, señales, documentos de texto, etc. que pueden guardar patrones difíciles de analizar.
+  <p>comment</p>
+</section>
+
+  <section class="slide anchor-bottom" id="intro">
+      <h1>Conceptos clave</h1>
+      <p>Cuando se habla del <strong>dimensionado</strong> de un sistema fotovoltaico, se hace referencia al <strong>cálculo de módulos necesarios</strong> para suministrar de modo fiable un determinado consumo durante un año típico.</p>
+      <div class="space"></div>
+      <div>
+        <div class="box next">Dentro de los sistemas fotovoltaicos <strong>sin baterías</strong>, encontramos...</div>
+        <br>
+        <div class="flex">
+          <!-- <ul class="incremental"> -->
+              <div class="box next secondary">Sistemas <strong>aislados</strong>, los cuales no exportan energía sobrante a la red</div>
+              <div class="box next secondary">Sistemas <strong>conectados</strong> que venden sus excedentes a la red a cambio de una <strong>compensación</strong></div>
+          <!-- </ul> -->
+        </div>
+      </div>
+   <br>
+    <div class="box next">Además, los patrones de consumo de los usuarios de una vivienda se reflejan en su <strong>curva de consumo</strong></div>
+    <div class="space"></div>
+    <div class="space"></div>
+  </section>
+
+  <section class="slide anchor-bottom" id="conceptos">
+    <h1>¿Cuál es nuestro objetivo?</h1>
+    <div class="space"></div>
+    <div class="space"></div>
+    <div class="box next"><br><h1>Minimizar</h1><br>el precio de la factura eléctrica del usuario encontrando un <strong>dimensionado óptimo</strong> en función de la <strong>curva de consumo</strong> de un hogar.</div>
+    <div class="space"></div>
+    <h3 class="next">Y haremos uso de <strong>algoritmos genéticos</strong> para ello.</h3>
+    <div class="space"></div>
+    <div class="space"></div>
+  </section>
+
+
+  <section class="slide cover clear" id="a1s1">
+    <img class="cover" src="images/fondo_portada.jpg"
+    alt="Abstract nodes and connections" />
+    <div>
+      <div class="flex">
+        <h1>Diseñando el sistema</h1>
+      </div>
+      <!--ul>
+        <li>Taxonomía</li>
+        <li>Variantes</li>
+        <li>Aplicaciones</li>
+      </ul-->
+    </div>
+  </section>
+
+  <section class="slide" id="desc">
+    <h1>Descripción inicial</h1>
+    <br>
+    FotoV es una <strong>aplicación web</strong> que permite a <strong>cualquier usuario</strong> obtener un <strong>dimensionado</strong> adecuado a sus necesidades.
+    Entre sus funcionalidades, destacan:
+    <div class="flex" style="margin-top: 2em;">
+      <!-- <ul class="incremental"> -->
+          <div class="box next secondary">Optimización del dimensionado fotovoltaico para minimizar el coste energético de un hogar</div>
+          <div class="box next secondary">Visualización de los resultados mediante gráficas y tablas resumen</div>
+          <div class="box next secondary">Simulación de dimensionados introducidos por el usuario</div>
+          <div class="box next secondary">Posibilidad de optimizar dimensionados ya existentes</div>
+      <!-- </ul> -->
+    </div>
+    <br>
+    <div class="box next">Nos centraremos en el diseño de los <strong>métodos evolutivos</strong></div>
+  </section>
+
+  <!-- <section class="slide" id="a1s3">
+    <h1>Taxonomía</h1>
+    <iframe src="assets/taxonomy.pdf#toolbar=0"></iframe> -->
+  <!-- </section> -->
+
+  <section class="slide" id="a1s4">
+    <h1>Parámetros de entrada</h1>
+
+  
+  </section>
+
+  <script>
+    (function() {
+      let toc_slide = document.querySelector(".maketoc")
+      let current_section = ""
+      let current_section_id = ""
+      let slides = document.querySelectorAll(".slide")
+
+      for (let i = 0; i < slides.length; ++i) {
+        if (slides[i].classList.contains("cover") && !slides[i].classList.contains("titleslide")) {
+          current_section = slides[i].querySelector("h1").textContent;
+          current_section_id = slides[i].id;
+          if (slides[i].classList.contains("noshow")) continue;
+          toc_slide.insertAdjacentHTML('beforeend', `<li><a class=internal href="#${current_section_id}">${current_section}</a></li>`)
+        } else if (!slides[i].classList.contains("clear")) {
+          slides[i].insertAdjacentHTML('beforeend', `<footer><a class=internal href="#${current_section_id}">${current_section}</a></footer>`)
+        }
+      }
+    })()
+  </script>
+  
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.js" integrity="sha384-X/XCfMm41VSsqRNQgDerQczD69XqmjOOOwYQvr/uuC+j4OPoNhVgjdGFwhvN02Ja" crossorigin="anonymous"></script>
+
+  <!-- automatically render math in text elements -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/contrib/auto-render.min.js" integrity="sha384-+XBljXPPiv+OzfbB3cVmLHf4hdUFHlWNZN5spNQ7rmHTXpd7WvJum6fIACpNNfIR" crossorigin="anonymous"
+      onload="renderMathInElement(document.body);"></script>
+  
+      <link rel="stylesheet"
+      href="assets/css/nord.min.css">
+  <script defer src="assets/js/highlight.min.js"></script>
+  
+  <script>window.addEventListener("load", function() {hljs.highlightAll();})</script>
+ </body>
+</html>
