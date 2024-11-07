@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang=es-es>
   <meta charset=utf-8>
-  <title>Mejoras en tratamiento de problemas de clasificación con modelos basados en autoencoders</title>
+  <title>Aplicaciones reales de la computación evolutiva</title>
   <meta name=viewport content="width=device-width">
   <meta name="duration" content="45" />
   <link rel=stylesheet href="assets/css/simple.css">
@@ -155,9 +155,9 @@ cut-in
               <div class="box next secondary">Sistemas <strong>conectados</strong> que venden sus excedentes a la red a cambio de una <strong>compensación</strong></div>
           <!-- </ul> -->
         </div>
+        <br>
+        <div class="box next">Además, los patrones de consumo de los usuarios de una vivienda se reflejan en su <strong>curva de consumo</strong></div>
       </div>
-   <br>
-    <div class="box next">Además, los patrones de consumo de los usuarios de una vivienda se reflejan en su <strong>curva de consumo</strong></div>
     <div class="space"></div>
     <div class="space"></div>
   </section>
@@ -181,11 +181,6 @@ cut-in
       <div class="flex">
         <h1>Diseñando el sistema</h1>
       </div>
-      <!--ul>
-        <li>Taxonomía</li>
-        <li>Variantes</li>
-        <li>Aplicaciones</li>
-      </ul-->
     </div>
   </section>
 
@@ -210,13 +205,180 @@ cut-in
     <h1>Taxonomía</h1>
     <iframe src="assets/taxonomy.pdf#toolbar=0"></iframe> -->
   <!-- </section> -->
-
   <section class="slide" id="a1s4">
-    <h1>Parámetros de entrada</h1>
-
-  
+    <h1>Representación de la solución</h1>
+    <p>Un sistema fotovoltaico posee muchos componentes. ¿Qué es necesario <strong>modelar</strong>?</p>
+    <div><img src="images/solarred.gif"></div>
   </section>
 
+  <section class="slide" id="a1s4">
+    <h1>Representación de la solución</h1>
+    <p>Un <strong>módulo</strong> posee una inclinación (\(\alpha\)) y acimut (\(\beta\)) respecto al Sol.</p>
+    <br>
+    <div style="margin:auto; width:35em"><img src="images/inc-acimut.png"></div>
+  </section>
+
+  <section class="slide" id="a1s4">
+    <h1>Representación de la solución</h1>
+    <p>Un <strong>individuo</strong> del sistema es un conjunto de <strong>módulos</strong>. <br>Un módulo posee una inclinación (\(\alpha\)) y acimut (\(\beta\)) respecto al Sol.<br>Todos los módulos del sistema poseen una misma potencia.</p>
+    <div style="margin:auto; width:35em"><img src="images/representacion.drawio.png"></div>
+    <br>
+    <div class="box secondary">Por lo tanto, el total de módulos vendrá dado por la expresión $$N=\left \lceil{\frac{pot_{total}}{pot_{modulo}}}\right \rceil$$</div>
+  </section>
+
+  <section class="slide" id="a1s4">
+    <h1>Parámetros principales de entrada</h1>
+    <br><br>
+    <div class="flex">
+      <div class="box secondary">
+        <h3 class="next">Dados por el usuario</h3>
+        <ul class="left next">
+          <li>Latitud y longitud</li>
+          <li>Modelo del algoritmo <br> <i>(Generacional o Estacionario)</i></li>
+          <li>Tipo de experimento</li>
+          <li>Potencia deseada total</li>
+          <li>Potencia de un módulo</li>
+          <li><strong>Curva de consumo</strong></li>
+        </ul>
+      </div>
+      <div class="box secondary">
+        <h3 class="next">Propios del algoritmo</h3>
+        <ul class="left next">
+          <li>Tamaño de la población</li>
+          <li>Condición de parada</li>
+          <li>Tamaño del torneo<br><i>(Enfoque generacional)</i></li>
+          <li>Probabilidad de cruce</li>
+          <li>Probabilidad de mutación<br><i>(Agresiva y suave)</i></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="a1s4">
+    <h1>Diseñando la función objetivo</h1>
+    <div class="box">Nuestro objetivo es <strong>minimizar</strong> el coste de la factura energética del usuario.</div>
+    <div class="next"><p>¿Qué datos son necesarios para calcular este coste?</p></div>
+    <ul class="incremental" style="margin-left: auto; margin-right: auto;">
+      <li>De la <strong>curva de consumo</strong>: Energía consumida en cada hora del día</li>
+      <li><strong>Potencias y localización</strong> proporcionados por el usuario.</li>
+      <li>El <strong>precio</strong> de la tarifa de la luz y de la compensación se recogen mediante una <strong>API</strong><br><small>¿Veis algún problema aquí?</small></li>
+      <li>Nuestros individuos son sistemas fotovoltaicos... ¿Qué nos falta?</li>
+  </ul>
+  <div class="box secondary next">Es necesario determinar la <strong>energía generada</strong> por un individio en cada momento de la <strong>curva de consumo</strong> para determinar el <strong>autoconsumo</strong> del hogar y si <strong>exporta</strong> energía</div>
+  <br>
+  <h2 class="next" style="text-align: center;">¿Alguna idea?</h2>
+  </section>
+
+  <section class="slide" id="a1s4">
+    <h1>Diseñando la función objetivo</h1>
+    <br>
+    <p>La función objetivo final define como sigue:</p>
+    <div style="margin:auto; width:35em"><img src="images/fo.png"></div>
+    <p>Donde:</p>
+    <ul>
+      <li>\(pec(i,s)\) es el precio de la energía <strong>comprada</strong> a la red el mes \(i\) con el sistema \(s\)</li> 
+      <li>\(pex(i,s)\) es el precio de la energía <strong>excedentaria</strong> del sistema \(s\) vendida a la red en el mes \(i\). Es el <strong>descuento por compensación</strong></li> 
+    </ul>
+  </section>
+
+  <section class="slide" id="a1s4">
+    <h1>Diseñando la función objetivo</h1>
+    <br>
+    <p>La función objetivo final define como sigue:</p>
+    <div style="margin:auto; width:35em"><img src="images/fo.png"></div>
+    <p>Donde:</p>
+    <ul>
+      <li>\(pec(i,s)\) es el precio de la energía <strong>comprada</strong> a la red el mes \(i\) con el sistema \(s\)</li> 
+      <li>\(pex(i,s)\) es el precio de la energía <strong>excedentaria</strong> del sistema \(s\) vendida a la red en el mes \(i\). Es el <strong>descuento por compensación</strong></li> 
+    </ul>
+  </section>
+
+  <section class="slide" id="a1s4">
+    <h1>Proceso evolutivo</h1>
+    <p>En total, se han implementado <strong>cuatro</strong> optimizadores en función de si el enfoque empleado es <strong>generacional</strong> o <strong>estacionario</strong> y de si se desea mantener todos los módulos con <strong>diferente</strong> o <strong>misma</strong> configuración.</p>
+    <div><img style="height: 7.5em;" src="images/esquema-evol-1.png"></div>
+    <div class="flex">
+      <div class="box secondary">
+        <h3>Enfoque estacionario</h3>
+        <p>Selección aleatoria de dos individuos</p>
+      </div>
+      <div class="box secondary">
+        <h3>Enfoque generacional</h3>
+        <p>Selección por torneo binario</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="a1s4">
+    <h1>Proceso evolutivo</h1>
+    <p>El <strong>operador de cruce</strong> varía en función de si se desea restringir todos los módulos a una misma configuración</p>
+    <div><img src="images/esquema-evol-2.png"></div>
+    <div class="flex">
+      <div class="box secondary">
+        <h3>Misma orientación</h3>
+        <p>Intercambio de inclinaciones o de orientaciones</p>
+      </div>
+      <div class="box secondary">
+        <h3>Diferente orientación</h3>
+        <p>Cruce en dos puntos</p>
+      </div>
+    </div><br>
+    <div class="box">Misma mutación para todos los algoritmos</div>
+  </section>
+
+  <section class="slide" id="a1s4">
+    <h1>Proceso evolutivo</h1>
+    <p>El <strong>operador de reemplazo</strong> varía en función de la estrategia evolutiva</p>
+    <div><img src="images/esquema-evol-3.png"></div>
+    <div class="flex">
+      <div class="box secondary">
+        <h3>Enfoque estacionario</h3>
+        <p>Reemplazo de los dos peores individuos de la población</p>
+      </div>
+      <div class="box secondary">
+        <h3>Enfoque generacional</h3>
+        <p>Elitismo con \(k=1\)</p>
+      </div>
+    </div><br>
+  </section>
+
+  <section class="slide" id="a1s4">
+    <h1>¿Qué algoritmo usar?</h1>
+    <p>Tras realizar cuatro experimentos, se llegó a las siguientes conclusiones</p>
+    <div class="space"></div>
+    <div class="space"></div>
+    <br>
+    <div class="flex">
+      <div class="box next secondary"><strong>Calidad de las soluciones</strong>
+        <div class="">
+          La diferencia entre la calidad de las soluciones del enfoque estacionario respecto al generacional no son significativas.
+        </div>
+      </div>
+      <div class="box next secondary"><strong>Tiempo de ejecución</strong>
+        <div class="next">
+          El modelo estacionario realiza menos llamadas a la función objetivo y aplica un menor número de veces los operadores genéticos.
+        </div></div>
+      <div class="box next secondary"><strong>Balance entre exploración y explotación</strong>
+        <div class="">
+          Se intuye que el modelo generacional presenta una alta presión selectiva, impidiendo una buena exploración del espacio de búsqueda.
+        </div></div>
+    </div>
+    <div class="space"></div>
+    <div class="space"></div>
+  </section>
+
+  <section class="cover slide clear " id="intro">
+    <img class="cover" src="images/fondo_portada.jpg"
+    alt="Landscape loss" />
+    <h1>Reflexiones finales</h1>
+  </section>
+
+  <section class="slide" id="a1s4">
+    <h1>Interdisciplanierad</h1>
+    <p>La aplicabilidad de estos métodos de </p>
+  </section>
+
+  
   <script>
     (function() {
       let toc_slide = document.querySelector(".maketoc")
