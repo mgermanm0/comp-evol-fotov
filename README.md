@@ -1,19 +1,3 @@
-# defensa
-
-Diapositivas para la defensa de tesis de [@fdavidcl](https://github.com/fdavidcl).
-
-## Uso
-
-Puedes acceder a la versión actual de las diapositivas en [deivi.ch/defensa](https://deivi.ch/defensa).
-
-### Compilación de animaciones
-
-- Requisitos: [manim](https://docs.manim.community/en/stable/installation.html)
-
-```shell
-manim -pqm scene.py NombreAnimacion
-```
-
 ## Licencia
 
 - El código de B6+ (`b6plus.js`, `simple.css`, `Overview.html`) se comparte bajo la licencia pública del W3C.
