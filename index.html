@@ -137,11 +137,6 @@ cut-in
   <div class="box next secondary">En concreto<br><h3>Energía solar fotovoltaica</h3></div>
 </section>
 
-<section class="comment">
-  En la actualidad se recogen cada vez más datos de muy diversas fuentes, se utilizan todo tipo de sensores en las industrias, se realizan pruebas médicas, se analizan las redes sociales, y todo ello, puesto que es cuantificable, es susceptible de procesarse para extraer información útil. El problema al que nos podemos enfrentar es que cada vez se recopilan más aspectos diferentes, lo que conlleva un aumento en el número de variables que se quieren tratar, y también un aumento de su complejidad, ya que podemos estar hablando de imágenes, señales, documentos de texto, etc. que pueden guardar patrones difíciles de analizar.
-  <p>comment</p>
-</section>
-
   <section class="slide anchor-bottom" id="intro">
       <h1>Conceptos clave</h1>
       <p>Cuando se habla del <strong>dimensionado</strong> de un sistema fotovoltaico, se hace referencia al <strong>cálculo de módulos necesarios</strong> para suministrar de modo fiable un determinado consumo durante un año típico.</p>
@@ -268,7 +263,10 @@ cut-in
   <br>
   <h2 class="next" style="text-align: center;">¿Alguna idea?</h2>
   </section>
-
+  <section class="comment small">
+    <p>Otra pregunta interesante: ¿Qué pasa con aquellos hogares que ya posean un sistema fotovoltaico a la hora de obtener la energía consumida?</p>
+    <p>Por si te da curiosidad, aquí puedes consultar el precio de la tarifa energética actual: <a href="https://www.esios.ree.es/es/pvpc">ESIOS PVPC</a></p>
+  </section>
   <section class="slide" id="a1s4">
     <h1>Diseñando la función objetivo</h1>
     <br>
@@ -280,7 +278,6 @@ cut-in
       <li>\(pex(i,s)\) es el precio de la energía <strong>excedentaria</strong> del sistema \(s\) vendida a la red en el mes \(i\). Es el <strong>descuento por compensación</strong></li> 
     </ul>
   </section>
-
   <section class="slide" id="a1s4">
     <h1>Diseñando la función objetivo</h1>
     <br>
@@ -325,7 +322,9 @@ cut-in
     </div><br>
     <div class="box">Misma mutación para todos los algoritmos</div>
   </section>
-
+  <section class="comment small">
+    <p>Si lees esto, aquí preguntaré: "¿Y es necesario diseñar un operador de reparación?" Puedes ir pensando la respuesta ;). Recordad que queremos soluciones factibles!</p>
+  </section>
   <section class="slide" id="a1s4">
     <h1>Proceso evolutivo</h1>
     <p>El <strong>operador de reemplazo</strong> varía en función de la estrategia evolutiva</p>
@@ -366,7 +365,9 @@ cut-in
     <div class="space"></div>
     <div class="space"></div>
   </section>
-
+  <section class="comment small">
+    <p>Aunque, como bien sabrás, por naturaleza el modelo generacional posee una presión selectiva más alta. Sobre todo, porque generalmente reemplaza a los peores individuos de la población al ser elitista por naturaleza.</p>
+  </section>
   <section class="cover slide clear " id="intro">
     <img class="cover" src="images/fondo_portada.jpg"
     alt="Landscape loss" />
@@ -374,10 +375,26 @@ cut-in
   </section>
 
   <section class="slide" id="a1s4">
-    <h1>Interdisciplanierad</h1>
-    <p>La aplicabilidad de estos métodos de </p>
+    <h1>A tener en cuenta</h1>
+      <div class="box secondary">
+        <strong>Interdisciplinariedad</strong><br>Aunque la informática tiene múltiples aplicaciones, no podemos dominar todos los campos. Es necesario el <strong>apoyo de expertos</strong> y una <strong>buena comunicación</strong> entre ambos.
+      </div>
+      <br>
+      <div class="box secondary">
+        <strong>Algoritmos genéticos</strong><br>Útiles para problemas complejos por su <strong>facilidad de implementación</strong> y <strong>versatilidad</strong><br><div class="box">¡¡CUIDADO CON LA PRESIÓN SELECTIVA Y LA CONVERGENCIA PREMATURA!!<br>Es necesario un balance entre la <strong>exploración y explotación</strong> del espacio de búsqueda</div>
+      </div>
+      <br>
+      <div class="box secondary">
+        <strong>Alternativas</strong><br>¿Qué otras técnicas de optimización se podrían aplicar a este problema?
+      </div>
   </section>
 
+  <section class="comment small">
+    <p>Sobre las alternativas...</p>
+    <p>Pista: La función objetivo es continua en todo \(R\). ¿Te suena de algo?</p>
+    <p>Pista: ¿Nos limitamos solo a métodos de búsqueda por trayectorias? Hay más tipos.. ¿verdad?</p>
+    <p>Pista: ¿Y si los mezclamos? <i>No Free Lunch Theorem</i></p>
+  </section>
   
   <script>
     (function() {
