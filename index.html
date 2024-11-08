@@ -143,7 +143,7 @@ cut-in
   <div class="box next secondary">En concreto<br><h3>Energía solar fotovoltaica</h3></div>
 </section>
 
-  <section class="slide anchor-bottom" id="intro">
+  <section class="slide anchor-bottom" id="cc">
       <h1>Conceptos clave</h1>
       <p>Cuando se habla del <strong>dimensionado</strong> de un sistema fotovoltaico, se hace referencia al <strong>cálculo de módulos necesarios</strong> para suministrar de modo fiable un determinado consumo durante un año típico.</p>
       <div class="space"></div>
@@ -163,7 +163,7 @@ cut-in
     <div class="space"></div>
   </section>
 
-  <section class="slide anchor-bottom" id="conceptos">
+  <section class="slide anchor-bottom" id="objs">
     <h1>¿Cuál es nuestro objetivo?</h1>
     <div class="space"></div>
     <div class="space"></div>
@@ -175,7 +175,7 @@ cut-in
   </section>
 
 
-  <section class="slide cover clear" id="a1s1">
+  <section class="slide cover clear" id="d1">
     <img class="cover" src="images/fondo_portada.jpg"
     alt="Abstract nodes and connections" />
     <div>
@@ -185,7 +185,7 @@ cut-in
     </div>
   </section>
 
-  <section class="slide" id="desc">
+  <section class="slide" id="d2">
     <h1>Descripción inicial</h1>
     <br>
     FotoV es una <strong>aplicación web</strong> que permite a <strong>cualquier usuario</strong> obtener un <strong>dimensionado</strong> adecuado a sus necesidades.
@@ -206,20 +206,20 @@ cut-in
     <h1>Taxonomía</h1>
     <iframe src="assets/taxonomy.pdf#toolbar=0"></iframe> -->
   <!-- </section> -->
-  <section class="slide" id="a1s4">
+  <section class="slide" id="d3">
     <h1>Representación de la solución</h1>
     <p>Un sistema fotovoltaico posee muchos componentes. ¿Qué es necesario <strong>modelar</strong>?</p>
     <div><img src="images/solarred.gif"></div>
   </section>
 
-  <section class="slide" id="a1s4">
+  <section class="slide" id="d4">
     <h1>Representación de la solución</h1>
     <p>Un <strong>módulo</strong> posee una inclinación (\(\alpha\)) y acimut (\(\beta\)) respecto al Sol.</p>
     <br>
     <div style="margin:auto; width:35em"><img src="images/inc-acimut.png"></div>
   </section>
 
-  <section class="slide" id="a1s4">
+  <section class="slide" id="d5">
     <h1>Representación de la solución</h1>
     <p>Un <strong>individuo</strong> del sistema es un conjunto de <strong>módulos</strong>. <br>Un módulo posee una inclinación (\(\alpha\)) y acimut (\(\beta\)) respecto al Sol.<br>Todos los módulos del sistema poseen una misma potencia.</p>
     <div style="margin:auto; width:35em"><img src="images/representacion.drawio.png"></div>
@@ -227,7 +227,7 @@ cut-in
     <div class="box secondary">Por lo tanto, el total de módulos vendrá dado por la expresión $$N=\left \lceil{\frac{pot_{total}}{pot_{modulo}}}\right \rceil$$</div>
   </section>
 
-  <section class="slide" id="a1s4">
+  <section class="slide" id="d6">
     <h1>Parámetros principales de entrada</h1>
     <br><br>
     <div class="flex">
@@ -255,7 +255,7 @@ cut-in
     </div>
   </section>
 
-  <section class="slide" id="a1s4">
+  <section class="slide" id="d7">
     <h1>Diseñando la función objetivo</h1>
     <div class="box">Nuestro objetivo es <strong>minimizar</strong> el coste de la factura energética del usuario.</div>
     <div class="next"><p>¿Qué datos son necesarios para calcular este coste?</p></div>
@@ -274,7 +274,7 @@ cut-in
     <p>Por si te da curiosidad, aquí puedes consultar el precio de la tarifa energética actual: <a href="https://www.esios.ree.es/es/pvpc" target="_blank">ESIOS PVPC</a></p>
   </section>
 
-  <section class="slide" id="a1s4">
+  <section class="slide" id="d8">
     <h1>Diseñando la función objetivo</h1>
     <br>
     <p>La función objetivo final define como sigue:</p>
@@ -287,7 +287,7 @@ cut-in
   </section>
 
 
-  <section class="slide" id="a1s4">
+  <section class="slide" id="d9">
     <h1>Proceso evolutivo</h1>
     <p>En total, se han implementado <strong>cuatro</strong> optimizadores en función de si el enfoque empleado es <strong>generacional</strong> o <strong>estacionario</strong> y de si se desea mantener todos los módulos con <strong>diferente</strong> o <strong>misma</strong> configuración.</p>
     <div><img style="height: 7.5em;" src="images/esquema-evol-1.png"></div>
@@ -303,7 +303,7 @@ cut-in
     </div>
   </section>
 
-  <section class="slide" id="a1s4">
+  <section class="slide" id="d10">
     <h1>Proceso evolutivo</h1>
     <p>El <strong>operador de cruce</strong> varía en función de si se desea restringir todos los módulos a una misma configuración</p>
     <div><img src="images/esquema-evol-2.png"></div>
@@ -322,7 +322,7 @@ cut-in
   <section class="comment small">
     <p>Si lees esto, aquí preguntaré: "¿Y es necesario diseñar un operador de reparación?" Puedes ir pensando la respuesta ;). Recordad que queremos soluciones factibles!</p>
   </section>
-  <section class="slide" id="a1s4">
+  <section class="slide" id="d11">
     <h1>Proceso evolutivo</h1>
     <p>El <strong>operador de reemplazo</strong> varía en función de la estrategia evolutiva</p>
     <div><img src="images/esquema-evol-3.png"></div>
@@ -338,7 +338,7 @@ cut-in
     </div><br>
   </section>
 
-  <section class="slide" id="a1s4">
+  <section class="slide" id="d12">
     <h1>¿Qué algoritmo usar?</h1>
     <p>Tras realizar cuatro experimentos, se llegó a las siguientes conclusiones</p>
     <div class="space"></div>
@@ -365,13 +365,13 @@ cut-in
   <section class="comment small">
     <p>Aunque, como bien sabrás, por naturaleza el modelo generacional posee una presión selectiva más alta. Sobre todo, porque generalmente reemplaza a los peores individuos de la población al ser elitista por naturaleza.</p>
   </section>
-  <section class="cover slide clear " id="intro">
+  <section class="cover slide clear " id="refx">
     <img class="cover" src="images/fondo_portada.jpg"
     alt="Landscape loss" />
     <h1>Reflexiones finales</h1>
   </section>
 
-  <section class="slide" id="a1s4">
+  <section class="slide" id="refx1">
     <h1>A tener en cuenta</h1>
       <div class="box secondary">
         <strong>Interdisciplinariedad</strong><br>Aunque la informática tiene múltiples aplicaciones, no podemos dominar todos los campos. Es necesario el <strong>apoyo de expertos</strong> y una <strong>buena comunicación</strong> entre ambos.
