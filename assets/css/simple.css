@@ -33,8 +33,9 @@
 /* Common layout independent of slide mode */
 :root {
   --side-color: rgb(255, 255, 255);
-  --ugr: rgb(70,102,62);
-  --complement: #1ca937;
+  --ugr: #1f2d3d; /* azul marino SiMiDat */
+  --simidat-green: #88d048;
+  --complement: #4f9a1e; /* verde SiMiDat oscurecido para texto */
   --standard-shadow:
   0 2.8px 2.2px rgba(0, 0, 0, 0.05),
   0 6.7px 5.3px rgba(0, 0, 0, 0.1);
@@ -49,8 +50,11 @@ body {background: #333; counter-reset: slide; margin: 2em;
   color: white}
 address {/*font-family: serif*/}
 h1 {font-size: 2em; line-height: 1.1; margin: 0 0 0.3em 0;}
+.slide:not(.cover) h1, .slide:not(.cover) h2, .slide:not(.cover) h3 {color: var(--ugr)}
+.slide:not(.cover) h1, .slide:not(.cover) h2 {border-bottom: 0.15em solid var(--simidat-green); padding-bottom: 0.1em}
+.slide .box :is(h1, h2, h3) {color: inherit; border-bottom: none; padding-bottom: 0}
 h1, h2, h3, h4, h5, h6 {font-family: 'Rubik', Arial, Helvetica, sans-serif; margin-bottom: .6rem;}
-.full, .slide {width: 40rem; /*= w */ height: 30rem; /*= N */}
+.full, .slide {width: 53.333rem; /*= w */ height: 30rem; /*= N */}
 .slide {
   color: black; 
   box-shadow: 0 0.4rem 0.6rem #000; 
@@ -88,7 +92,7 @@ h1, h2, h3, h4, h5, h6 {font-family: 'Rubik', Arial, Helvetica, sans-serif; marg
 .note {font-size: 80%}
 .cover .note {font-size: 40%}
 .slide em {font-style: normal;
-   background: linear-gradient(to right, transparent 0%, rgb(222, 255, 206) 10%, rgb(222, 255, 206) 90%, transparent); 
+   background: linear-gradient(to right, transparent 0%, rgba(136, 208, 72, 0.28) 10%, rgba(136, 208, 72, 0.28) 90%, transparent); 
 }
 .columns > * {box-sizing: border-box;
   width: 47.005% /*= (w - L - 4)/2/(w - L - 2) */; float: right}
@@ -110,6 +114,13 @@ h1, h2, h3, h4, h5, h6 {font-family: 'Rubik', Arial, Helvetica, sans-serif; marg
 .comment dd {margin-left: 1em}
 dt {font-weight: bold}
 img {max-width: 100%}
+/* Imágenes dentro de las diapositivas: centradas y sin salirse de la altura */
+.slide:not(.titleslide) :not(.cover) > img:not(.cover):not(.fit) {display: block; margin: 0 auto;
+  max-width: 100%; max-height: 16rem; width: auto; height: auto; object-fit: contain}
+#motivación img {max-height: 19rem}
+#d3 img {max-height: 19rem}
+#d10 img {max-height: 9rem}
+#d11 img {max-height: 9.5rem}
 .num {font-variant-numeric: oldstyle-nums tabular-nums diagonal-fractions}
 code, pre {font-family: 'Fira Code', Fira Code,  Fira Mono, Inconsolata, Ubuntu, Courier New, Courier, monospace;}
 code {background: #eee; padding: 0.1em 0.3em; border-radius: 0.3em}
@@ -160,7 +171,7 @@ img.fit {object-fit: contain}
 
 /* Slide numbers in upper right corner */
 .slide::after {content: counter(slide); 
-  color: #601515; position: absolute;
+  color: var(--ugr); position: absolute;
   top: .4rem; line-height: 1; font-weight: bold; right: 1rem;
   text-align: center}
 .slide.clear::after {content: none}
@@ -168,7 +179,7 @@ img.fit {object-fit: contain}
 /* Layout in slide mode (when body has class=full) */
 .full, .full .slide {position: absolute; overflow: hidden}
 .full {top: 50%; left: 50%; background: black;
-  margin: -11.5rem /*= -N/2 */ 0 0 -20.444rem /*= -w/2 */}
+  margin: -15rem /*= -N/2 */ 0 0 -26.667rem /*= -w/2 */}
 .full .slide {visibility: hidden; top: 0; left: 0; margin: 0}
 .full .slide.active {visibility: visible}
 .full .comment {display: none}
@@ -176,7 +187,7 @@ img.fit {object-fit: contain}
 
 .full .progress {position: absolute; top: 0; left: 0; height: 2px;
   background: linear-gradient(to right, hsla(0,100%,50%,0),var(--ugr));
-  background: var(--ugr);
+  background: var(--simidat-green);
   z-index: 1}
 @media not screen and (prefers-reduced-motion: reduce) {
   /* Experimental media query, see
@@ -465,7 +476,7 @@ body.framed .progress {display: none}
 }
 /* style links */
 .slide:not(.titleslide) a {
-  color: #2C6BE9;
+  color: #2a7ab0;
 }
 
 /* title slide */
@@ -560,7 +571,7 @@ h1 .largest {
     display: block;
     padding: .3rem 1rem;
     border: 1px solid var(--ugr);
-    background-color: rgb(70,102,62);
+    background-color: var(--ugr);
     color: white;
     box-shadow: var(--standard-shadow);
     border-radius: var(--standard-radius);
@@ -645,15 +656,15 @@ footer {
   top: 0;
   left: 0;
   right: 0;
-  background-color: lightpink;
-  color: #601515;
+  background-color: #eef2f6;
+  color: var(--ugr);
   padding: .1rem 1rem;
   font-size: 90%;
   letter-spacing: -.5px;
 }
 
 /* small comments */
-.comment.small {columns: unset; width: 40rem; box-sizing: border-box;}
+.comment.small {columns: unset; width: 53.333rem; box-sizing: border-box;}
 
 /* citations */
 blockquote {
